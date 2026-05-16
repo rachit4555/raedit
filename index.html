@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RaEdit | Professional Video Editor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .hero-bg { background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%); }
+    .gradient-text {
+      background: linear-gradient(90deg, #00f5d4, #00b8ff, #ff8c00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-black text-white">
+
+  <!-- HERO -->
+  <section class="hero-bg min-h-screen flex items-center justify-center relative">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <img src="logo.png" alt="RaEdit Logo" class="mx-auto mb-8 w-56 h-56 object-contain rounded-3xl shadow-2xl">
+      <h1 class="text-6xl md:text-7xl font-bold mb-4">RaEdit</h1>
+      <p class="text-3xl text-gray-300 mb-8">Professional Video Editor</p>
+      <a href="#portfolio" class="inline-block bg-gradient-to-r from-cyan-400 to-orange-500 text-black font-semibold px-10 py-4 rounded-2xl text-lg hover:scale-105 transition-all">
+        View My Work
+      </a>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="py-20 bg-zinc-950">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl font-bold text-center mb-16 gradient-text">Selected Projects</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="py-20 bg-black">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-5xl font-bold mb-12 gradient-text">About Me</h2>
+      <p class="text-gray-300 text-lg leading-relaxed">
+        Hi, I'm RaEdit — Professional Video Editor with expertise in cinematic reels, YouTube videos, Instagram content and brand storytelling.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="py-20 bg-zinc-950 text-center">
+    <h2 class="text-5xl font-bold mb-10 gradient-text">Let's Work Together</h2>
+    
+    <div class="flex flex-col items-center gap-8">
+      <a href="https://wa.me/9235827968" 
+         class="inline-flex items-center gap-3 bg-green-600 hover:bg-green-500 px-10 py-5 rounded-2xl text-xl font-medium w-full max-w-xs">
+        <i class="fab fa-whatsapp text-3xl"></i> Message on WhatsApp
+      </a>
+
+      <div>
+        <p class="text-gray-400 mb-4 text-lg">Social Media</p>
+        <div class="flex gap-4 justify-center">
+          <a href="https://www.instagram.com/raedit__/" target="_blank" class="inline-flex items-center gap-3 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 px-8 py-5 rounded-2xl text-xl font-medium">
+            <i class="fab fa-instagram text-3xl"></i> Instagram
+          </a>
+          <a href="https://www.youtube.com/@raedit__" target="_blank" class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 px-8 py-5 rounded-2xl text-xl font-medium">
+            <i class="fab fa-youtube text-3xl"></i> YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-12 text-gray-400 text-lg">
+      <a href="mailto:vermarambahal1@gmail.com" class="hover:text-white">vermarambahal1@gmail.com</a>
+    </p>
+  </section>
+
+  <!-- VIDEO MODAL -->
+  <div id="videoModal" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-50 p-4">
+    <div class="max-w-5xl w-full relative">
+      <button onclick="closeModal()" class="absolute -top-12 right-4 text-5xl text-white hover:text-red-500">✕</button>
+      <video id="modalVideo" controls autoplay class="w-full rounded-3xl shadow-2xl"></video>
+    </div>
+  </div>
+
+  <script>
+    const projects = [
+      { title: "Cinematic Reel 1", category: "Reels" },
+      { title: "Tech Review Edit", category: "YouTube" },
+      { title: "Brand Story Video", category: "Corporate" },
+      { title: "Instagram Reel Pack", category: "Reels" },
+      { title: "Wedding Highlight", category: "Wedding" },
+      { title: "Motivational Video", category: "YouTube" },
+      { title: "Product Showcase", category: "Corporate" },
+      { title: "Travel Vlog Edit", category: "YouTube" }
+    ];
+
+    const grid = document.getElementById('projects-grid');
+    
+    projects.forEach(project => {
+      const card = document.createElement('div');
+      card.className = "bg-zinc-900 rounded-3xl overflow-hidden cursor-pointer hover:scale-105 transition-all group";
+      card.innerHTML = `
+        <div class="aspect-video bg-zinc-800 relative">
+          <img src="https://picsum.photos/id/1015/600/340" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 flex items-end p-6">
+            <div>
+              <h3 class="text-xl font-semibold">${project.title}</h3>
+              <p class="text-cyan-400">${project.category}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      card.onclick = () => alert("Video abhi placeholder hai.\nJab video upload system ready hoga to yahan play hoga.");
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
